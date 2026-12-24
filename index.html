@@ -3,80 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>朝日号</title>
+<title>ASAHI GO</title>
 <style>
 * { box-sizing: border-box }
 body {
   margin: 0;
-  background: #0b1015;
-  color: #f2eee5;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
-  text-align: center;
+  color: #f0efff;
+  background: #060611;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 main {
   min-height: 100svh;
   display: grid;
   grid-template-rows: 1fr auto;
-  padding: 0 6vw 10svh;
+  background: radial-gradient(ellipse at 70% 50%, #171333, transparent 65%);
 }
-header {
-  align-self: center;
-  padding: 10svh 0;
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 7vw;
+  min-height: 49vw;
 }
-.sun {
-  height: clamp(60px, 9vw, 110px);
-  background: radial-gradient(circle farthest-side at 50% 100%, #e9b897 0, #a55439 55%, #482f29 85%, transparent 100%) center bottom / auto 100% no-repeat;
-  width: clamp(120px, 18vw, 220px);
-  margin: auto;
-  border-radius: 100% 100% 0 0 / 200% 200% 0 0;
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-h1, h2, p { margin: 0; font-weight: 400 }
+.ship {
+  transition: translate .8s ease-out;
+  position: absolute;
+  width: 91%;
+  aspect-ratio: 1672/941;
+  right: -1%;
+  top: 50%;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(transparent, black 17%, black 78%, transparent);
+}
+.ship::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(asahi.png) center/cover;
+  filter: blur(clamp(2px,.28vw,6px));
+  opacity: .57;
+  mask-image: linear-gradient(110deg,transparent 26%,black 70%);
+  pointer-events: none;
+}
+.engine {
+  position: absolute;
+  width: 25%;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  touch-action: pan-y;
+  background: radial-gradient(ellipse at 54% 65%, #b3acff99, #593af54d 15%, transparent 55%);
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+.engine:nth-child(4) { --dx: -19%; --dy: -10% }
+.engine:nth-child(5) { --dx: -6%; --dy: -36% }
+.engine:nth-child(even) { animation-delay: -4s }
+.engine::before, .engine::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  translate: var(--dx,0%) var(--dy,0%);
+  opacity: 0;
+  transition: opacity .85s, transform 1s;
+}
+.engine::before {
+  inset: -30%;
+  background: radial-gradient(ellipse at 53% 59%, white, #9ee1ff 3%, #706bffad 11%, #5935fc55 24%, transparent 46%);
+  transform: scale(.65);
+  transform-origin: 53% 59%;
+}
+.engine::after {
+  right: 46%;
+  translate: 0 0;
+  filter: blur(5px);
+  top: 58%;
+  width: 150%;
+  height: 14%;
+  background: radial-gradient(ellipse at right, #cadfff99, #736aff45 35%, transparent 70%);
+  transform: rotate(-19deg) scaleX(.25);
+  transform-origin: right;
+}
+.engine:nth-child(n+4)::after { display: none }
+.engine.lit::before, .engine.lit::after { opacity: 1; transition-duration: .45s }
+.engine.lit::before { transform: scale(1) }
+.engine.lit::after { transform: rotate(-19deg) scaleX(1) }
+@keyframes breathe { from { opacity: .58 } to { opacity: 1 } }
+.engine.lit { animation: none }
+header { position: relative; pointer-events: none }
+h1, h2, p { margin: 0 }
 h1 {
-  border-top: 1px solid transparent;
-  border-image: linear-gradient(90deg, transparent, #ad8262, transparent) 1;
-  padding: 5svh 0 0 .35em;
-  letter-spacing: .35em;
-  font-size: clamp(42px, 5vw, 76px);
+  font: 300 7.3vw/1.1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .065em;
+  margin-left: -.05em;
+  background:
+    linear-gradient(110deg,transparent 41%,#bdecff55 48%,white 50%,#d7caff66 52%,transparent 59%) 100% 0 / 260% 100% no-repeat,
+    linear-gradient(110deg,#eeebff,#aba4ff 55%,#809aff);
+  animation: shine 11s ease-in-out infinite;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes shine {
+  0%, 72% { background-position: 100% 0, 0 0 }
+  94%, 100% { background-position: 0 0, 0 0 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .engine.lit::before { filter: url(#heat) }
+  .engine.lit::after { filter: url(#heat) blur(5px) }
+}
+header p {
+  margin-top: 1.6vw;
+  color: #bfbee5;
+  font-size: clamp(16px,1.55vw,26px);
+  letter-spacing: .23em;
 }
 .directions {
+  margin: 0 7vw;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  width: min(100%, 960px);
-  margin: auto;
+  border-top: 1px solid #afa0ff30;
+  padding: 4vh 0 6vh;
 }
-section + section { border-left: 1px solid #394047 }
-h2 { font-size: 19px; letter-spacing: .16em }
-p {
-  margin-top: 18px;
-  color: #b6b9bb;
-  font-size: 15px;
-  letter-spacing: .07em;
-  line-height: 2;
+section { padding-left: 44px }
+section + section { border-left: 1px solid #afa0ff30; padding-left: calc(5vw + 44px) }
+section::before { content: "01"; position: absolute; margin-left: -44px; color: #a497ff; font: 14px/2 monospace }
+section + section::before { content: "02" }
+h2 { font-size: clamp(17px, 1.5vw, 23px); letter-spacing: .06em; font-weight: 500 }
+section p { margin-top: 12px; font-size: 14px; color: #adaac5; line-height: 1.9 }
+@media(max-width:700px) {
+  .stage { min-height: 120vw; align-items: start; padding-top: 14vw }
+  .ship { width: 148%; top: auto; bottom: 0; transform: none }
+  h1 { font-size: 13vw }
+  header p { margin-top: 4vw; font-size: 15px }
+  .directions { grid-template-columns: 1fr; gap: 26px }
+  section, section + section { border: none; padding-left: 32px }
+  section::before { margin-left: -32px }
+  h2 { font-size: min(4.4vw,18px) }
+  section p { font-size: min(3.4vw,13px); margin-top: 7px }
 }
-@media (max-width: 760px) {
-  .directions { grid-template-columns: 1fr; gap: 6svh }
-  section + section { border: 0 }
-  h2 { font-size: 17px }
-  p { font-size: 14px; margin-top: 10px }
+@media(prefers-reduced-motion:reduce) {
+  .engine, h1 { animation: none }
+  .ship { translate: none !important; transition: none }
+  .engine::before, .engine::after { transition: none !important }
 }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="sun" aria-hidden="true"></div>
-    <h1>朝日号</h1>
-  </header>
+  <div class="stage">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="heat" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".015 .043" numOctaves="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <canvas class="dust" aria-hidden="true"></canvas>
+    <div class="ship" aria-hidden="true">
+      <div class="engine" style="left:64%;top:50%"></div>
+      <div class="engine" style="left:87.5%;top:31%"></div>
+      <div class="engine" style="left:47%;top:84%"></div>
+      <div class="engine" style="left:102%;top:78%"></div>
+      <div class="engine" style="left:77%;top:104%"></div>
+    </div>
+    <header>
+      <h1>ASAHI GO</h1>
+      <p>未来へ、加速する。</p>
+    </header>
+  </div>
   <div class="directions">
     <section>
       <h2>動画の一括配信</h2>
-      <p>ひとつの映像が、海を越え、<br>いくつもの窓に明かりをともす。</p>
+      <p>ひとつの動画を、複数の媒体へ。<br>配信の手間を減らし、より多くの人に届けます。</p>
     </section>
     <section>
       <h2>エージェント組織「オーラ」</h2>
-      <p>それぞれの知性が、静かに響き合い、<br>ひとつの進路を描き出す。</p>
+      <p>異なる役割を持つAIエージェントが連携し、<br>チームでひとつの仕事を進めます。</p>
     </section>
   </div>
 </main>
+<script>
+const stage = document.querySelector('.stage')
+const ship = document.querySelector('.ship')
+const canvas = document.querySelector('.dust')
+const ctx = canvas.getContext('2d')
+const heat = document.querySelector('feDisplacementMap')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const engines = [...ship.children]
+
+stage.onpointermove = event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return
+  const rect = stage.getBoundingClientRect()
+  const x = (event.clientX - rect.left) / rect.width - .5
+  const y = (event.clientY - rect.top) / rect.height - .5
+  ship.style.translate = (-x * 1.6) + '% ' + (-y * 2) + '%'
+}
+stage.onpointerleave = () => ship.style.translate = ''
+
+for (const engine of engines) {
+  engine.onpointerenter = () => engine.classList.add('lit')
+  engine.onpointerleave = engine.onpointercancel = () => engine.classList.remove('lit')
+  engine.onpointerup = event => {
+    if (event.pointerType !== 'mouse') engine.classList.remove('lit')
+  }
+}
+
+let width, height, stars
+new ResizeObserver(() => {
+  width = stage.clientWidth
+  height = stage.clientHeight
+  const scale = Math.min(devicePixelRatio, 2)
+  canvas.width = width * scale
+  canvas.height = height * scale
+  ctx.setTransform(scale, 0, 0, scale, 0, 0)
+  ctx.lineCap = 'round'
+  stars = Array.from({length: Math.min(135, Math.ceil(width * height / 8500))}, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    depth: .25 + Math.random() * .75
+  }))
+  paint(0)
+}).observe(stage)
+
+let speed = 0
+function paint(dt) {
+  ctx.clearRect(0, 0, width, height)
+  ctx.strokeStyle = '#c1caff'
+  for (const star of stars) {
+    const d = star.depth
+    const travel = dt * d * (7 + 320 * speed)
+    star.x = (star.x - travel + width) % width
+    star.y = (star.y + travel * .34) % height
+    const length = d * (1 + 58 * speed)
+    ctx.globalAlpha = (.12 + .48 * d) * (1 - .52 * speed) * (1 - star.x / width * .7)
+    ctx.lineWidth = d * 1.35
+    ctx.beginPath()
+    ctx.moveTo(star.x, star.y)
+    ctx.lineTo(star.x + length, star.y - length * .34)
+    ctx.stroke()
+  }
+}
+
+let frame, last = 0
+function animate(now) {
+  frame = requestAnimationFrame(animate)
+  if (!stars || now - last < 30) return
+  const dt = Math.min(.06, (now - last) / 1000)
+  last = now
+  const active = engines.some(engine => engine.classList.contains('lit'))
+  speed += (Number(active) - speed) * (1 - Math.exp(-dt * (active ? 4 : 2.8)))
+  if (active) {
+    heat.setAttribute('scale', speed * (18 + 7 * Math.sin(now / 87) + 4 * Math.sin(now / 48)))
+  }
+  paint(dt)
+}
+function updateMotion() {
+  cancelAnimationFrame(frame)
+  speed = 0
+  ship.style.translate = ''
+  if (stars) paint(0)
+  if (!reduced.matches && !document.hidden) frame = requestAnimationFrame(animate)
+}
+reduced.onchange = document.onvisibilitychange = updateMotion
+updateMotion()
+</script>
 </body>
 </html>
