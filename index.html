@@ -1,175 +1,82 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ja">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>朝日号 · ASAHIGO</title>
+<title>朝日号</title>
 <style>
-*{box-sizing:border-box}
-:root{--ink:#101e2a;--red:#cf3925;--pad:6vw}
-body{margin:0;background:#f6f2e7;color:var(--ink);font-family:Arial,"PingFang SC",sans-serif}
-main{height:100svh;min-height:max(680px,52vw);position:relative;overflow:hidden;background:radial-gradient(ellipse at 68% 54%,#ffdfbd 0,transparent 44%),linear-gradient(#f6f4ec,#f6edda 72%,#edb089)}
-main:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.53' d='M0 0h160v160H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.28;pointer-events:none}
-header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;z-index:1}
-header{top:5%;font:bold 14px Arial;letter-spacing:.23em}
-header div,button{display:flex;align-items:center;gap:14px}
-button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;padding:0}
-#motion{font:11px monospace;letter-spacing:.17em}
-#motion i{display:flex;align-items:center;gap:3px;height:36px}
-b{background:var(--red);height:15px;width:2px;animation:pulse .8s ease-in-out infinite alternate}
-b:nth-child(even){animation-delay:-.6s;height:22px}b:nth-child(3){animation-delay:-.3s;height:28px}
-@keyframes pulse{to{transform:scaleY(.22)}}
-article{position:absolute;left:var(--pad);top:28%;z-index:1}
-small{display:flex;align-items:center;gap:16px;color:var(--red);font:12px monospace;letter-spacing:.29em}
-small:before{content:'';width:46px;border-top:1px solid}
-h1,h2,p,strong{font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
-h1{font-size:9.3vw;letter-spacing:.015em;margin:.22em 0 .19em -.055em;line-height:1.2;font-weight:800}
-em{display:inline-block;vertical-align:top;margin:.76em 0 0 .6em;color:var(--red);border:2px solid;border-radius:4px;writing-mode:vertical-rl;font: bold .14em/1.2 "Songti SC",serif;padding:.12em .08em;letter-spacing:.08em;transform:rotate(4deg)}
-p{font-size:clamp(18px,1.6vw,32px);letter-spacing:.3em;margin:0}
-.scene{position:absolute;width:min(73vw,106svh);min-width:800px;bottom:27%;left:68%;transform:translateX(-50%);overflow:visible}
-canvas{position:absolute;top:73%;width:100%;height:27%}
-footer{bottom:6%;color:#faf2df;gap:6vw}
-footer button{border-top:1px solid #a7b2b56b;width:50%;padding-top:22px;text-align:left;gap:20px}
-strong{font-size:clamp(18px,1.6vw,32px);font-weight:500;letter-spacing:.12em}
-label{font:11px monospace;letter-spacing:.18em;color:#a1b9bc;pointer-events:none}
-.arrow{margin-left:auto;font:26px Arial;transition:.3s}
-footer button:hover .arrow{transform:translate(4px,-4px);color:#65efea}
-.signal{stroke-dasharray:24 190;animation:flow 5s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-428}}
-#ship{animation:float 6s ease-in-out infinite alternate}
-@keyframes float{to{transform:translateY(3px) rotate(-.25deg);transform-origin:50% 100%}}
-.paused *{animation-play-state:paused!important}
-dialog{color:var(--ink);background:#f6f1e5;border:none;padding:55px 8%;width:min(540px,90%);text-align:center}
-dialog::backdrop{background:#071524ad;backdrop-filter:blur(6px)}
-dialog button{position:absolute;right:18px;top:12px;font-size:26px}
-h2{letter-spacing:.12em}
-dialog p{font-size:16px;line-height:2.2;letter-spacing:.1em}
-@media(max-aspect-ratio: 11/10){
-main{min-height:730px}
-.scene{min-width:0;width:min(119vw,79svh);left:55%;bottom:25%}
-canvas{top:75%;height:25%}
-article{top:15%}h1{font-size:min(15vw,10svh)}p{font-size:16px}
-header{top:3%;font-size:12px}small{font-size:10px}
-footer{flex-direction:column;gap:0;bottom:2%}
-footer button{width:100%;height:9svh;min-height:60px;padding:0;gap:12px}
-label{font-size:9px;letter-spacing:.09em}strong{font-size:16px}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #0b1015;
+  color: #f2eee5;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  text-align: center;
 }
-@media(max-height:650px) and (orientation:landscape){.scene{width:73vw;min-width:0}}
+main {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0 6vw 10svh;
+}
+header {
+  align-self: center;
+  padding: 10svh 0;
+}
+.sun {
+  height: clamp(60px, 9vw, 110px);
+  background: radial-gradient(circle farthest-side at 50% 100%, #e9b897 0, #a55439 55%, #482f29 85%, transparent 100%) center bottom / auto 100% no-repeat;
+  width: clamp(120px, 18vw, 220px);
+  margin: auto;
+  border-radius: 100% 100% 0 0 / 200% 200% 0 0;
+}
+h1, h2, p { margin: 0; font-weight: 400 }
+h1 {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, #ad8262, transparent) 1;
+  padding: 5svh 0 0 .35em;
+  letter-spacing: .35em;
+  font-size: clamp(42px, 5vw, 76px);
+}
+.directions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 960px);
+  margin: auto;
+}
+section + section { border-left: 1px solid #394047 }
+h2 { font-size: 19px; letter-spacing: .16em }
+p {
+  margin-top: 18px;
+  color: #b6b9bb;
+  font-size: 15px;
+  letter-spacing: .07em;
+  line-height: 2;
+}
+@media (max-width: 760px) {
+  .directions { grid-template-columns: 1fr; gap: 6svh }
+  section + section { border: 0 }
+  h2 { font-size: 17px }
+  p { font-size: 14px; margin-top: 10px }
+}
 </style>
+</head>
+<body>
 <main>
-<header>
-<div><svg width="43" height="38" viewBox="0 0 48 40" aria-hidden="true"><path fill="#df4127" d="M6 22a18 18 0 0 1 36 0Q32 15 22 21T6 22"/><path id="wave" d="M1 25q10 6 23 0t23 0v4q-10-6-23 0T1 29" fill="currentColor"/><use href="#wave" y="7"/></svg>ASAHIGO</div>
-<button id="motion" aria-label="暂停动画">MOTION <i><b></b><b></b><b></b><b></b><b></b></i></button>
-</header>
-<article><small>あさひごう</small><h1>朝日号<em>出航</em></h1><p>驶向赛博时代</p></article>
-<svg class="scene" viewBox="0 0 1000 610" role="img" aria-label="朱红朝阳前，亮着青色航灯的朝日号驶过海面">
-<defs>
-<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#e3311e"/><stop offset=".6" stop-color="#fa5830"/><stop offset="1" stop-color="#ffac66"/></linearGradient>
-<linearGradient id="steel" x2=".1" y2="1"><stop stop-color="#32424a"/><stop offset="1" stop-color="#091726"/></linearGradient>
-<pattern id="lights" width="14" height="9" patternUnits="userSpaceOnUse"><path fill="#ffdb99" d="M1 1h8v3H1z"/></pattern>
-<pattern id="rail" width="7" height="7" patternUnits="userSpaceOnUse"><path stroke="#11202b" fill="none" d="M0 7V1h7"/></pattern>
-<filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
-<g id="mast" stroke="#11202b" fill="none">
-<path stroke-width="3" d="M0 0v-145m-20 32h40m-33-15h26"/>
-<path d="M-8 0L0-110 8 0M-83 0Q-15-69 0-141Q26-53 100 0M-60 0L0-112 69 0"/>
-<circle cy="-145" r="3" fill="#ffedb4"/>
-</g>
-<path id="bird" d="M-15-5Q-5-5 0 0Q4-8 15-9Q5-5 0 4Q-5-3-15-5"/>
-</defs>
-<g fill="none" stroke="#bf5b39" opacity=".53" stroke-width=".8">
-<circle cx="500" cy="350" r="301" stroke-dasharray="1 6" stroke-width="3"/>
-<circle cx="500" cy="350" r="289"/>
-<path d="M500 39v38M190 350h32m556 0h32M285 135l20 20m390 0 20-20"/>
-</g>
-<circle cx="500" cy="350" r="267" fill="url(#sun)"/>
-<g id="haze"></g>
-<g fill="#192634"><use href="#bird" transform="translate(158 286) rotate(-12)"/><use href="#bird" transform="translate(208 265) scale(.65)"/><use href="#bird" transform="translate(238 298) scale(.48)"/><use href="#bird" transform="translate(818 336) scale(.85) rotate(16)"/></g>
-<path fill="#ad7663" opacity=".34" d="M-800 610v-26l270-9 112-19 92 13 156-34 121 29 66-4 117 27 251 23H600l130-35 50 3 115-44 45 8 112-47 138 35v80"/>
-<path fill="#4e5455" opacity=".53" d="M-900 610v-35l488 17 141-28 115 23 110-10 233 33H681l124-25 54 1 139-40 150 16v48"/>
-<g id="ship" fill="#10202c">
-<use href="#mast" transform="translate(279 543) scale(.87)"/><use href="#mast" transform="translate(627 532) scale(1.28)"/>
-<path stroke="#11202b" fill="none" d="M147 555Q223 510 279 418Q451 516 627 347Q702 495 804 512M276 447Q430 529 627 389L749 533"/>
-<path fill="#b72b1b" d="M627 349q-19-6-43 6l19 1-17 9 41-7"/>
-<path d="M149 559v-25h2v25m653-38v-42h2v42M186 557v-17h121v-16h55v-24h160v-22h24v-17h47v18h18v39h49v11h51v12h64v25z"/>
-<path d="M380 507l-15-69h45l13 69m26 0-15-78h45l13 78"/>
-<path fill="#ac3b29" d="M369 451h41l4 18h-41zm69-9h41l4 18h-41z"/>
-<path stroke="#14232d" stroke-width="5" d="M361 438h52m17-9h52m56 33h61m-88 16h109M333 500h285m-329 24h377"/>
-<path fill="url(#lights)" d="M222 543h445v12H222zm90-16h300v10H312zm47-24h242v17H359zm166-22h77v14h-77zm23-16h42v9h-42z"/>
-<path fill="url(#rail)" d="M139 552h160v8H139zm155-36h239v8H294zm45-24h177v8H339zm177-21h104v8H516zm149 54 144-23v12l-144 20z"/>
-<path fill="url(#steel)" stroke="#101e2a" stroke-width="3" d="M128 559l515-15 26-11 150-23q-28 32-38 81l-46 26H199l-47-27Z"/>
-<path d="M158 586l482-21 179-55-66 57-586 31z" opacity=".65"/>
-<path fill="#aa3928" d="M180 603l597-15-37 26H196z"/>
-<path stroke="#ffce82" stroke-dasharray="3 8" stroke-width="3" d="M166 568l460-14m66-13 82-14"/>
-<g fill="none" stroke="#63ffff">
-<path id="circuit" d="M200 586l159-7 14-10 119-4 14 9 134-7 39-18 99-13M325 589l205-9 11-9M587 456v-36l12-12v-29M648 447v-48l20-20v-31"/>
-<use href="#circuit" filter="url(#blur)" stroke-width="4"/>
-<use href="#circuit" class="signal" stroke="white" stroke-width="2"/>
-</g>
-<path stroke="#87fffc" stroke-width="4" d="M524 487h76m-39-18h30m116 90 24-4"/>
-<g id="pixels"></g>
-</g>
-</svg>
-<canvas aria-hidden="true"></canvas>
-<footer>
-<button><strong>视频矩阵系统</strong><label>VIDEO MATRIX</label><span class="arrow">↗</span></button>
-<button><strong>AURA 智能体组织</strong><label>AURA</label><span class="arrow">↗</span></button>
-</footer>
+  <header>
+    <div class="sun" aria-hidden="true"></div>
+    <h1>朝日号</h1>
+  </header>
+  <div class="directions">
+    <section>
+      <h2>動画の一括配信</h2>
+      <p>ひとつの映像が、海を越え、<br>いくつもの窓に明かりをともす。</p>
+    </section>
+    <section>
+      <h2>エージェント組織「オーラ」</h2>
+      <p>それぞれの知性が、静かに響き合い、<br>ひとつの進路を描き出す。</p>
+    </section>
+  </div>
 </main>
-<dialog aria-labelledby="title"><button aria-label="关闭">×</button><h2 id="title"></h2><p></p></dialog>
-<script>
-const $=s=>document.querySelector(s)
-let seed=37
-function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-function rect(group,x,y,w,h,color,opacity){
- const r=document.createElementNS('http://www.w3.org/2000/svg','rect')
- for(const [key,val] of Object.entries({x,y,width:w,height:h,fill:color,opacity}))r.setAttribute(key,val)
- $(group).append(r)
-}
-for(let i=0;i<80;i++)rect('#haze',rand()*930-80,310+rand()*283,rand()*240,rand()*2,'#fff3dc',rand()*.68)
-for(let i=0;i<95;i++)rect('#pixels',120+rand()*700,590-rand()**3*115,rand()*4,2,'#83ffff',rand())
-const sea=$('canvas'),ctx=sea.getContext('2d'),motion=$('#motion')
-let w,h,sunX,bg,frame,time=0,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
-const waves=Array.from({length:2700},()=>[rand(),rand()**2,rand(),rand()*6.28])
-function resize(){
- const d=Math.min(devicePixelRatio,2)
- w=sea.clientWidth;h=sea.clientHeight
- sea.width=w*d;sea.height=h*d;ctx.scale(d,d)
- const box=$('.scene').getBoundingClientRect()
- sunX=box.left+box.width/2
- bg=ctx.createLinearGradient(0,0,0,h)
- bg.addColorStop(0,'#45515a');bg.addColorStop(.23,'#122933');bg.addColorStop(.8,'#0b1925')
- draw()
-}
-function draw(){
- ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
- for(const [a,b,c,f] of waves){
- const x=a*w+Math.sin(f+time*(.6+c))*9,y=b*h
- const glow=Math.abs(x-sunX)<w*(.05+c*.17)
- ctx.fillStyle=glow?(c>.55?'#ef8350':'#5eece7'):(c>.55?'#ffdcab':'#05131f')
- ctx.globalAlpha=(1-b)**3*(.49+.23*Math.sin(f+time*2))*(glow?1:.65)
- ctx.fillRect(x,y,2+c*(22+b*54),.65+b*2)
- }
- ctx.globalAlpha=1
-}
-function tick(now){
- if(now-last>32){time+=Math.min(now-last,70)/1000;last=now;draw()}
- frame=requestAnimationFrame(tick)
-}
-function sync(){
- document.body.classList.toggle('paused',paused)
- motion.setAttribute('aria-label',paused?'播放动画':'暂停动画')
- motion.firstChild.data=paused?'PLAY ':'MOTION '
- cancelAnimationFrame(frame)
- if(!paused)frame=requestAnimationFrame(tick)
-}
-motion.onclick=()=>{paused=!paused;sync()}
-window.addEventListener('resize',resize);resize();sync()
-const dialog=$('dialog')
-document.querySelectorAll('footer button').forEach((button,i)=>button.onclick=()=>{
- $('#title').textContent=button.firstChild.textContent
- $('dialog p').innerHTML=i?'甲板上空无一人。<br>雾里，却有不同的声音在交换航向。':'一束光落进海里。<br>再亮起时，已在许多扇窗前。'
- dialog.showModal()
-})
-$('dialog button').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-</script>
+</body>
 </html>
