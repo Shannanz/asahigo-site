@@ -64,14 +64,14 @@ main {
   background: radial-gradient(ellipse at 54% 65%, #b3acff99, #593af54d 15%, transparent 55%);
   animation: breathe 5s ease-in-out infinite alternate;
 }
-.engine:nth-child(4) { --dx: -19%; --dy: -10% }
-.engine:nth-child(5) { --dx: -6%; --dy: -36% }
+.engine:nth-child(n+4) {
+  background: radial-gradient(circle, #b3acff99, #593af54d 15%, transparent 55%);
+}
 .engine:nth-child(even) { animation-delay: -4s }
 .engine::before, .engine::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  translate: var(--dx,0%) var(--dy,0%);
   opacity: 0;
   transition: opacity .85s, transform 1s;
 }
@@ -81,9 +81,12 @@ main {
   transform: scale(.65);
   transform-origin: 53% 59%;
 }
+.engine:nth-child(n+4)::before {
+  background: radial-gradient(circle, white, #9ee1ff 5%, #706bffad 20%, #5935fc55 36%, transparent 46%);
+  transform-origin: center;
+}
 .engine::after {
   right: 46%;
-  translate: 0 0;
   filter: blur(5px);
   top: 58%;
   width: 150%;
@@ -180,12 +183,12 @@ section p { margin-top: 12px; font-size: 14px; color: #adaac5; line-height: 1.9 
   </div>
   <div class="directions">
     <section>
-      <h2>動画の一括配信</h2>
-      <p>ひとつの動画を、複数の媒体へ。<br>配信の手間を減らし、より多くの人に届けます。</p>
+      <h2>動画マトリクス</h2>
+      <p>ひとつの動画を、複数の配信先へ。<br>まだ見ぬ誰かに届くように。</p>
     </section>
     <section>
-      <h2>エージェント組織「オーラ」</h2>
-      <p>異なる役割を持つAIエージェントが連携し、<br>チームでひとつの仕事を進めます。</p>
+      <h2>AURA（オーラ）</h2>
+      <p>役割の異なるAIエージェントが、<br>水面下でひとつの仕事を進める。</p>
     </section>
   </div>
 </main>
